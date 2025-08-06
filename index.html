@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<div class="header">
+     <img id="icon" src="https://www.pinclipart.com/picdir/big/51-511607_rock-paper-scissors-scissors-clipart.png">
+    <img src="https://cdn2.iconfinder.com/data/icons/game-and-video-game-6/512/rock-paper-scissors-game-play_-512.png">
+<h1>ROCK PAPER SCISSOR GAME </h1>
+<div class="scoreboard">
+  <p>Your Score: <span id="your-score">0</span></p>
+  <p>Computer Score: <span id="comp-score">0</span></p>
+  <P> your choice: <span id ="yourchoice"></span></P>
+<P >comp choice: <span id="compchoice"></span> </P>
+<P >Result: <span id="result"></span> </P>
+</div>
+
+</div>
+
+
+<div class="btns">
+    <div class="btn1">
+      <button id="btn" onclick="play('stone')">Rock</button>
+       <img id="rock" src="https://abdeali7.github.io/Rock-Paper-Scissors/images/rock.png">
+    </div>
+    <div class="btn2">
+      <button id="btn" onclick="play('paper')">Paper</button>
+       <img id="paper" src="https://abdeali7.github.io/Rock-Paper-Scissors/images/paper.png">
+    </div>
+    <div class="btn3">
+    <button id="btn" onclick="play('scissor')">Scissor</button>
+    <img id="scissor" src="https://rock-paper-scissors-lilac-alpha.vercel.app/static/media/scissors.png">
+  </div>
+</div>
+    <script>
+        let yourScore=0;
+        let compScore=0;
+
+        const clicksound= new Audio('click.mp3');
+       const loosesound= new Audio('lose.mp3');
+       const winsound= new Audio('win.mp3');
+       const tiesound= new Audio('tie.mp3');
+
+clicksound.currentTime = 0;
+      clicksound.play().catch(() => {});
+        function play(playerChoice){
+          clicksound.play();
+            let randomNumber = Math.random() * 3;
+  let compChoice;
+
+  if (randomNumber <= 1) {
+    compChoice = 'stone';
+  } else if (randomNumber <= 2) {
+    compChoice = 'paper';
+  } else {
+    compChoice = 'scissor';
+  }
+
+  let resultmsg = '';
+
+  if (playerChoice === compChoice) {
+    resultmsg = "It's a tie";
+    tiesound.currentTime = 0;
+        tiesound.play().catch(() => {});
+  } else if (
+    (playerChoice === 'stone' && compChoice === 'scissor') ||
+    (playerChoice === 'paper' && compChoice === 'stone') ||
+    (playerChoice === 'scissor' && compChoice === 'paper')
+  ) {
+    resultmsg = 'You won';
+     winsound.currentTime = 0;
+        winsound.play().catch(() => {});
+    yourScore++;
+  } else {
+    resultmsg = 'Computer has won';
+    loosesound.currentTime = 0;
+        loosesound.play().catch(() => {});
+    loosesound.play();
+    compScore++;
+  }
+
+  // Update UI
+  document.getElementById('your-score').innerText = yourScore;
+  document.getElementById('comp-score').innerText = compScore;
+document.getElementById('yourchoice').innerText = playerChoice;
+  document.getElementById('compchoice').innerText = compChoice; 
+  document.getElementById('result').innerText = resultmsg ; 
+
+
+
+
+}
+
+</script>
+
+        
+</body>
+</html> 
